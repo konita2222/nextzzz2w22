@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hepatizon Survival | Minecraft Realms</title>
+  <meta name="description" content="もう一度、あの世界を。Hepatizon Survivalは再始動したMinecraft Realmsコミュニティ。QoL向上アドオン導入済み。統合版(Microsoftアカウント)対応。PC・スマホ・Switch・PS5から参加OK!">
+  <meta name="keywords" content="Minecraft,マインクラフト,Realms,レルム,統合版,コミュニティ,Hepatizon Survival,アドオン">
+  <meta name="author" content="Your Name">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#3C8527">
+
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hepatizon Survival | もう一度、あの世界を。">
+  <meta property="og:description" content="再始動したMinecraft Realmsコミュニティ。QoL向上アドオン導入済み、統合版対応。">
+  <meta property="og:url" content="https://example.com/hepatizon-survival/">
+  <meta property="og:image" content="https://example.com/assets/ogp-hepatizon.png">
+  <meta property="og:site_name" content="Hepatizon Survival">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:see_also" content="https://discord.gg/your-invite-code">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@your_account">
+  <meta name="twitter:title" content="Hepatizon Survival | もう一度、あの世界を。">
+  <meta name="twitter:description" content="再始動したMinecraft Realmsコミュニティ。QoL向上アドオン導入済み、統合版対応。">
+  <meta name="twitter:image" content="https://example.com/assets/ogp-hepatizon.png">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="canonical" href="https://example.com/hepatizon-survival/">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="brand">Your Name</a>
+      <nav class="nav">
+        <a href="/#about">About</a>
+        <a href="/#works">Works</a>
+        <a href="/#links">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ヒーロー -->
+    <section class="hero wrap">
+      <p class="eyebrow">Minecraft Realms</p>
+      <h1 class="hero-title">Hepatizon Survival</h1>
+      <p class="hero-lead">
+        もう一度、あの世界を。<br>
+        再始動したMinecraft Realmsコミュニティです。
+      </p>
+      <div class="hero-actions">
+        <a href="#join" class="btn btn-primary">参加方法</a>
+        <a href="https://discord.gg/your-invite-code" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </section>
+
+    <!-- 概要 -->
+    <section class="section wrap" id="about">
+      <h2 class="section-title">概要</h2>
+      <p>
+        過去に少しだけ賑わったレルムにもう一度、何人もでやりたい。
+        どうしてもみんなで一緒にやりたいんです。よろしくお願いします。
+      </p>
+      <p>
+        様々なQoL向上(生活クオリティ向上)アドオンを導入済みです。
+      </p>
+    </section>
+
+    <!-- 参加方法 -->
+    <section class="section wrap" id="join">
+      <h2 class="section-title">参加方法</h2>
+
+      <div class="join-block">
+        <h3>PC / スマホ</h3>
+        <p>以下のリンクからそのまま参加できます。</p>
+        <p class="join-link">
+          <a href="https://realms.gg/DCdiF93EscrNf-U" target="_blank" rel="noopener noreferrer">
+            https://realms.gg/DCdiF93EscrNf-U
+          </a>
+        </p>
+      </div>
+
+      <div class="join-block">
+        <h3>Switch / PS5 など</h3>
+        <p>「既存のRealmに参加」を選び、以下のコードを入力してください。</p>
+        <div class="code-box">
+          <code id="realm-code">DCdiF93EscrNf-U</code>
+          <button type="button" class="btn btn-outline btn-sm" data-copy="#realm-code">コピー</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 参加条件 -->
+    <section class="section wrap" id="rules">
+      <h2 class="section-title">参加できる方</h2>
+      <ul class="rule-list">
+        <li>Minecraft Bedrock(統合版)にMicrosoftアカウントを登録している方</li>
+        <li>暴言などをしない、荒らさない方</li>
+      </ul>
+      <p class="section-lead">基本は以上です。気軽にどうぞ!</p>
+    </section>
+
+    <!-- Discord -->
+    <section class="section wrap" id="discord">
+      <h2 class="section-title">Discord</h2>
+      <p>最新情報・交流はDiscordで。</p>
+      <a href="https://discord.gg/your-invite-code" class="btn btn-discord" target="_blank" rel="noopener noreferrer">Discordに参加する</a>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p><a href="/">← Your Name</a></p>
+    <p>&copy; <span id="year"></span> Hepatizon Survival</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.querySelector(btn.getAttribute('data-copy'));
+        if (!target) return;
+        navigator.clipboard.writeText(target.textContent.trim()).then(function () {
+          var original = btn.textContent;
+          btn.textContent = 'コピー済み';
+          setTimeout(function () { btn.textContent = original; }, 1500);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
