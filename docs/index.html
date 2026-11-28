@@ -1,11 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
-    <title>
-        メインページへリダイレクト中...
-    </title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>メインページへ移動中...</title>
+  
+  <!-- 検索エンジンにはインデックスさせない -->
+  <meta name="robots" content="noindex, nofollow">
+  
+  <!-- リダイレクト先を明示 -->
+  <link rel="canonical" href="https://konita2222.github.io/nextzzz2w22/konita-site/">
+  
+  <!-- 即座にリダイレクト(JSが無効な環境用のフォールバックとしてRefreshも併記) -->
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=./konita-site/index.html">
+  </noscript>
+  
+  <script>
+    // JSによるリダイレクト(履歴を置き換える)
+    window.location.replace("./konita-site/index.html");
+  </script>
+
+  <!-- 一瞬だけ表示される画面のスタイル -->
+  <style>
+    :root {
+      --bg: #fafafa;
+      --text: #111;
+      --accent: #3c8527;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f0f;
+        --text: #ececec;
+        --accent: #5aa843;
+      }
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      text-align: center;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-  <p>移動中です...自動で切り替わらない場合は<a href="./konita-site/index.html">こちら</a>をクリックしてください。</p>
+  <p>
+    移動中です...<br><br>
+    自動で切り替わらない場合は<a href="./konita-site/index.html">こちら</a>をクリックしてください。
+  </p>
 </body>
 </html>
