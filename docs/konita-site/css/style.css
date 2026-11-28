@@ -77,7 +77,7 @@ body {
   
   /* 背景画像の設定(固定) - パスを ../ に修正 */
   background-color: var(--bg-base);
-  background-image: url('../BG-index.jpeg');
+  background-image: url('../BG-index.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
