@@ -21,7 +21,7 @@
       { "label": "Activity", "value": "ゲームコミュニティ運営 / Web" },
       { "label": "Contact", "value": "gmail", "href": "mailto:konitaza222p5@gmail.com" }
     ],
-    "interests": ["Minecraft", "ゲーム", "Web", "創作"]
+    "interests": ["Minecraft", "Undertale AU", "ゲーム", "Web", "創作"]
   },
   "works": [
     {
@@ -29,10 +29,16 @@
       "description": "再始動した Minecraft Realms コミュニティ。",
       "tag": "Minecraft",
       "href": "./hepatizon-survival/index.html"
+    },
+    {
+      "title": "黝闇ノ囀ル処 (Discord)",
+      "description": "夜の静けさに集う、まったり雑談とサバイバル、Undertale AUの拠点。",
+      "tag": "Discord",
+      "href": "./discord/index.html"
     }
   ],
   "links": [
-    { "label": "Discord", "href": "https://discord.gg/2gWPdrqAn4" },
+    { "label": "Discord (招待リンク)", "href": "https://discord.gg/2gWPdrqAn4" },
     { "label": "X (Twitter)", "href": "https://x.com/nextzzz2w22" },
     { "label": "GitHub", "href": "https://github.com/konita2222" }
   ]

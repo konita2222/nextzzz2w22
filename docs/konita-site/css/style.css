@@ -1,27 +1,24 @@
 /* ==========================================================================
-   Hepatizon / Personal Site — style.css
-   トップ(自己紹介) + サブ(Hepatizon Survival) 共通スタイル
+   Hepatizon / Night & Moon Theme
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. Design Tokens
    -------------------------------------------------------------------------- */
 :root {
-  /* Color */
-  --bg: #fafafa;
-  --bg-elevated: #ffffff;
-  --bg-subtle: #f2f2f2;
-  --text: #111111;
-  --text-muted: #6b6b6b;
-  --text-faint: #9a9a9a;
-  --line: #e4e4e4;
-  --line-strong: #cfcfcf;
-  --accent: #3c8527;
-  --accent-hover: #2c611d;
+  /* Color (Night Theme) */
+  --bg-base: #05070a;
+  --panel-bg: rgba(15, 18, 28, 0.65); /* 浮き上がるパネルの背景(半透明) */
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+  --accent: #8b5cf6; /* 月をイメージした紫 */
+  --accent-hover: #a78bfa;
+  --accent-glow: rgba(139, 92, 246, 0.3);
   --discord: #5865f2;
   --discord-hover: #4752c4;
-  --focus-ring: rgba(60, 133, 39, 0.35);
-
+  
   /* Typography */
   --font-sans: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
@@ -34,13 +31,9 @@
   --fs-lg: 1.25rem;
   --fs-xl: 1.5rem;
   --fs-2xl: clamp(1.75rem, 4vw, 2.5rem);
-  --fs-hero: clamp(2rem, 6vw, 3.25rem);
+  --fs-hero: clamp(2rem, 6vw, 3.5rem);
 
-  --lh-tight: 1.25;
-  --lh-base: 1.8;
-  --tracking-wide: 0.14em;
-
-  /* Spacing scale */
+  /* Spacing & Layout */
   --sp-1: 0.25rem;
   --sp-2: 0.5rem;
   --sp-3: 0.75rem;
@@ -51,108 +44,116 @@
   --sp-8: 4rem;
   --sp-9: 6rem;
 
-  /* Layout */
-  --maxw: 720px;
-  --maxw-wide: 960px;
-  --header-h: 64px;
-
-  /* Misc */
-  --radius: 2px;
-  --transition: 160ms ease;
-}
-
-/* ダークモード(自動) */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f0f0f;
-    --bg-elevated: #161616;
-    --bg-subtle: #1c1c1c;
-    --text: #ececec;
-    --text-muted: #a0a0a0;
-    --text-faint: #6f6f6f;
-    --line: #2a2a2a;
-    --line-strong: #3a3a3a;
-    --accent: #5aa843;
-    --accent-hover: #6fc456;
-    --focus-ring: rgba(90, 168, 67, 0.4);
-  }
+  --maxw: 760px;
+  --radius: 16px; /* 丸みを持たせる */
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* --------------------------------------------------------------------------
    2. Reset / Base
    -------------------------------------------------------------------------- */
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + var(--sp-4));
+  scroll-padding-top: 100px;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--fs-base);
-  line-height: var(--lh-base);
+  line-height: 1.8;
   color: var(--text);
-  background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  
+  /* 背景画像の設定(固定) */
+  background-color: var(--bg-base);
+  background-image: url('BG-index.jpeg'); /* HTMLの階層に合わせて調整してください */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
-  margin: 0;
+/* 全体を暗くするオーバーレイ(月明かりの雰囲気) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% -20%, rgba(139, 92, 246, 0.15) 0%, transparent 60%),
+              linear-gradient(to bottom, rgba(5, 7, 10, 0.3) 0%, rgba(5, 7, 10, 0.8) 100%);
+  z-index: -1;
+  pointer-events: none;
 }
 
-ul, ol {
-  padding: 0;
+/* テキストの中央揃え */
+h1, h2, h3, h4, p {
+  margin-top: 0;
+  text-align: center;
 }
 
-img, svg {
-  max-width: 100%;
-  display: block;
+ul, ol, dl {
+  margin-top: 0;
 }
 
 a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  color: var(--accent);
+  text-decoration: none;
   transition: color var(--transition);
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: var(--radius);
-}
-
-code {
-  font-family: var(--font-mono);
-  font-size: 0.92em;
-}
+img, svg { max-width: 100%; display: block; }
 
 /* --------------------------------------------------------------------------
-   3. Layout Helpers
+   3. Layout (Floating Container)
    -------------------------------------------------------------------------- */
 .wrap {
   width: min(var(--maxw), 90%);
   margin-inline: auto;
+  position: relative;
+  z-index: 1; /* オーバーレイより手前に */
 }
 
-.wrap--wide {
-  width: min(var(--maxw-wide), 90%);
-  margin-inline: auto;
+/* メインコンテンツの浮遊感(スクロールする部分) */
+main {
+  flex: 1;
+  padding-bottom: var(--sp-8);
+}
+
+/* パネル化(浮き上がるデザイン) */
+section {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px); /* すりガラス効果 */
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: var(--sp-6) var(--sp-5);
+  margin-bottom: var(--sp-6);
+  
+  /* 陰(影)をつけて浮かせる */
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    
+  /* 下からふわっと出るアニメーション */
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* --------------------------------------------------------------------------
@@ -162,558 +163,353 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: saturate(140%) blur(8px);
-  -webkit-backdrop-filter: saturate(140%) blur(8px);
-  border-bottom: 1px solid var(--line);
+  background: rgba(5, 7, 10, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--panel-border);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-height: var(--header-h);
-  gap: var(--sp-5);
+  justify-content: center; /* 中央揃え */
+  flex-direction: column; /* スマホでも自然に */
+  min-height: 70px;
+  gap: var(--sp-2);
+  padding: var(--sp-3) 0;
 }
 
 .brand {
   font-weight: 700;
-  font-size: var(--fs-base);
-  letter-spacing: 0.02em;
-  text-decoration: none;
+  font-size: var(--fs-lg);
+  letter-spacing: 0.05em;
   color: var(--text);
-}
-
-.brand:hover {
-  color: var(--text);
+  text-shadow: 0 0 10px var(--accent-glow);
 }
 
 .nav {
   display: flex;
-  align-items: center;
-  gap: var(--sp-5);
+  gap: var(--sp-4);
 }
 
 .nav a {
   font-size: var(--fs-sm);
   color: var(--text-muted);
-  text-decoration: none;
   position: relative;
-  padding: 4px 0;
 }
 
 .nav a::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--transition);
+  left: 50%;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width var(--transition), left var(--transition);
 }
 
-.nav a:hover {
-  color: var(--text);
-}
-
-.nav a:hover::after {
-  transform: scaleX(1);
-}
+.nav a:hover { color: var(--text); }
+.nav a:hover::after { width: 100%; left: 0; }
 
 /* --------------------------------------------------------------------------
-   5. Hero
+   5. Typography & Sections
    -------------------------------------------------------------------------- */
 .hero {
-  padding-block: var(--sp-9) var(--sp-8);
+  padding-top: var(--sp-8);
+  padding-bottom: var(--sp-8);
+  background: transparent; /* ヒーローはパネル化しない */
+  box-shadow: none;
+  border: none;
+  backdrop-filter: none;
 }
 
 .eyebrow {
-  margin-bottom: var(--sp-3);
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: var(--tracking-wide);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--accent);
+  margin-bottom: var(--sp-3);
 }
 
 .hero-title {
-  margin-bottom: var(--sp-5);
   font-size: var(--fs-hero);
-  line-height: var(--lh-tight);
-  letter-spacing: -0.015em;
-  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--sp-4);
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
 }
 
 .hero-lead {
-  max-width: 34em;
-  color: var(--text-muted);
   font-size: var(--fs-md);
+  color: var(--text-muted);
+  max-width: 36em;
+  margin-inline: auto;
 }
 
 .hero-actions {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: var(--sp-3);
   margin-top: var(--sp-6);
 }
 
-/* --------------------------------------------------------------------------
-   6. Sections
-   -------------------------------------------------------------------------- */
-.section {
-  padding-block: var(--sp-7);
-  border-top: 1px solid var(--line);
-}
-
 .section-title {
-  margin-bottom: var(--sp-5);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: var(--tracking-wide);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--accent);
+  margin-bottom: var(--sp-5);
+  font-weight: 700;
 }
 
 .section-lead {
-  margin-bottom: var(--sp-5);
   color: var(--text-muted);
+  margin-bottom: var(--sp-5);
 }
 
 .section p {
+  color: var(--text-muted);
   margin-bottom: var(--sp-4);
 }
 
-.section p:last-child {
-  margin-bottom: 0;
-}
-
 /* --------------------------------------------------------------------------
-   7. Buttons
+   6. Buttons
    -------------------------------------------------------------------------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-2);
-  padding: 10px 20px;
-  font-family: inherit;
+  padding: 12px 28px;
   font-size: var(--fs-sm);
   font-weight: 600;
-  line-height: 1.2;
   text-decoration: none;
+  border-radius: 999px; /* 丸いボタン */
+  border: 1px solid var(--panel-border);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text);
-  background: transparent;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  transition: all var(--transition);
   cursor: pointer;
-  transition: background var(--transition), color var(--transition),
-    border-color var(--transition), transform var(--transition);
+  backdrop-filter: blur(4px);
 }
 
 .btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
   color: var(--text);
-  transform: translateY(-1px);
-}
-
-.btn:active {
-  transform: translateY(0);
 }
 
 .btn-primary {
-  background: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  box-shadow: 0 0 20px var(--accent-glow);
 }
 
 .btn-primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-hover);
+  box-shadow: 0 0 30px var(--accent-glow);
   color: #fff;
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-}
-
-.btn-outline:hover {
-  background: var(--text);
-  color: var(--bg);
 }
 
 .btn-discord {
-  background: transparent;
-  color: var(--discord);
-  border-color: var(--discord);
-}
-
-.btn-discord:hover {
   background: var(--discord);
-  border-color: var(--discord);
   color: #fff;
+  border: none;
+  box-shadow: 0 0 20px rgba(88, 101, 242, 0.3);
 }
+.btn-discord:hover { background: var(--discord-hover); color: #fff; }
 
-.btn-sm {
-  padding: 6px 14px;
-  font-size: var(--fs-xs);
-}
-
-.btn-lg {
-  padding: 14px 28px;
-  font-size: var(--fs-base);
-}
+.btn-sm { padding: 6px 16px; font-size: var(--fs-xs); }
+.btn-lg { padding: 16px 36px; font-size: var(--fs-base); }
 
 /* --------------------------------------------------------------------------
-   8. About
+   7. Lists / Components
    -------------------------------------------------------------------------- */
 .about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: var(--sp-7);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-6);
 }
 
-.about-text p {
-  margin-bottom: var(--sp-4);
-  color: var(--text-muted);
+.about-text {
+  max-width: 600px;
 }
 
+/* 定義リスト(メタ情報) */
 .about-meta {
-  font-size: var(--fs-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-4);
+  width: 100%;
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--panel-border);
 }
 
 .about-meta > div {
-  padding-block: var(--sp-3);
-  border-bottom: 1px solid var(--line);
-}
-
-.about-meta > div:first-child {
-  padding-top: 0;
+  text-align: center;
 }
 
 .about-meta dt {
-  margin-bottom: 2px;
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--text-faint);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
 }
 
-.about-meta dd {
-  color: var(--text);
-  word-break: break-word;
+.about-meta dd { margin: 0; font-weight: 600; }
+
+/* タグ */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+  list-style: none;
+  margin-top: var(--sp-5);
+  padding: 0;
 }
 
-/* --------------------------------------------------------------------------
-   9. Works (サブページへの導線)
-   -------------------------------------------------------------------------- */
+.tag, .tag-night {
+  padding: 4px 14px;
+  font-size: var(--fs-xs);
+  color: var(--accent);
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid var(--accent-glow);
+  border-radius: 999px;
+}
+
+/* Works リスト */
 .work-list {
   list-style: none;
-  border-top: 1px solid var(--line);
+  padding: 0;
+  display: grid;
+  gap: var(--sp-4);
 }
 
 .work-item {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--sp-5);
-  padding-block: var(--sp-5);
-  border-bottom: 1px solid var(--line);
-  transition: background var(--transition);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--sp-5);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: all var(--transition);
 }
 
 .work-item:hover {
-  background: var(--bg-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--panel-border);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
 }
 
 .work-title {
-  margin-bottom: var(--sp-1);
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: var(--fs-xl);
+  margin-bottom: var(--sp-2);
 }
 
-.work-title a {
-  text-decoration: none;
-}
-
-.work-title a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.work-desc {
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-}
-
+.work-desc { color: var(--text-muted); font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
 .work-tag {
-  flex-shrink: 0;
-  padding: 3px 10px;
   font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  border: 1px solid var(--line-strong);
+  color: var(--text-faint);
+  border: 1px solid var(--panel-border);
+  padding: 2px 10px;
   border-radius: 999px;
-  white-space: nowrap;
 }
 
-/* --------------------------------------------------------------------------
-   10. Links
-   -------------------------------------------------------------------------- */
+/* リンクリスト */
 .link-list {
   list-style: none;
-  border-top: 1px solid var(--line);
-}
-
-.link-list li {
-  padding-block: var(--sp-3);
-  border-bottom: 1px solid var(--line);
-}
-
-.link-list a {
-  display: inline-flex;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--sp-2);
-  text-decoration: none;
-  font-size: var(--fs-md);
+  gap: var(--sp-3);
 }
-
-.link-list a::after {
-  content: "↗";
-  font-size: var(--fs-sm);
-  color: var(--text-faint);
-  transition: transform var(--transition), color var(--transition);
+.link-list li {
+  width: 100%;
+  max-width: 300px;
 }
-
-.link-list a:hover::after {
-  transform: translate(2px, -2px);
+.link-list a {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  color: var(--text);
+  transition: all var(--transition);
+}
+.link-list a:hover {
+  background: rgba(255, 255, 255, 0.08);
   color: var(--accent);
+  padding-left: var(--sp-5);
 }
+.link-list a::after { content: "↗"; font-size: 0.9em; opacity: 0.5; }
 
-/* --------------------------------------------------------------------------
-   11. Join (サブページ: 参加方法)
-   -------------------------------------------------------------------------- */
+/* 参加方法やルール */
 .join-block {
-  padding-block: var(--sp-5);
-  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--sp-5);
+  padding: var(--sp-4);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius);
+  text-align: center;
 }
-
-.join-block:first-of-type {
-  border-top: 1px solid var(--line);
-}
-
-.join-block h3 {
-  margin-bottom: var(--sp-2);
-  font-size: var(--fs-base);
-  font-weight: 700;
-}
-
-.join-block p {
-  margin-bottom: var(--sp-3);
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-}
-
-.join-link a {
-  word-break: break-all;
-  font-size: var(--fs-sm);
-}
-
+.join-block h3 { margin-bottom: var(--sp-2); }
 .code-box {
   display: flex;
+  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--sp-3);
+  margin-top: var(--sp-3);
 }
-
 .code-box code {
-  padding: 8px 14px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font-size: var(--fs-sm);
-  letter-spacing: 0.04em;
-  user-select: all;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-base);
+  border: 1px solid var(--panel-border);
 }
-
-/* --------------------------------------------------------------------------
-   12. Rules (参加条件)
-   -------------------------------------------------------------------------- */
 .rule-list {
-  margin-bottom: var(--sp-4);
-  padding-left: 1.2em;
-}
-
-.rule-list li {
-  margin-block: var(--sp-2);
-  color: var(--text);
-}
-
-.rule-list li::marker {
-  color: var(--accent);
-}
-
-/* --------------------------------------------------------------------------
-   13. Discord Section
-   -------------------------------------------------------------------------- */
-.section--discord {
-  padding-block: var(--sp-8);
-}
-
-.section--discord .section-title {
-  color: var(--text-faint);
-}
-
-.section--discord p {
-  margin-bottom: var(--sp-5);
-  color: var(--text-muted);
-}
-
-/* --------------------------------------------------------------------------
-   14. Footer
-   -------------------------------------------------------------------------- */
-.site-footer {
-  padding-block: var(--sp-7);
-  border-top: 1px solid var(--line);
-  font-size: var(--fs-xs);
-  color: var(--text-faint);
-}
-
-.site-footer p {
-  margin-block: var(--sp-1);
-}
-
-.site-footer a {
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.site-footer a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
-.footer-inner {
+  list-style: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--sp-2);
 }
+.rule-list li::before { content: "✧ "; color: var(--accent); }
 
 /* --------------------------------------------------------------------------
-   15. Utilities
+   8. Footer
    -------------------------------------------------------------------------- */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+.site-footer {
+  padding: var(--sp-6) 0;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  background: linear-gradient(to top, rgba(5, 7, 10, 0.9), transparent);
 }
 
 /* --------------------------------------------------------------------------
-   16. Responsive
+   9. Responsive & Motion
    -------------------------------------------------------------------------- */
-@media (max-width: 720px) {
-  :root {
-    --sp-9: 4rem;
-    --sp-8: 3rem;
-    --sp-7: 2.25rem;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: var(--sp-5);
-  }
-
-  .work-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--sp-2);
-  }
-
-  .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
+@media (max-width: 600px) {
+  section { padding: var(--sp-5) var(--sp-4); }
+  .header-inner { gap: var(--sp-3); }
+  .hero { padding-top: var(--sp-6); padding-bottom: var(--sp-6); }
+  .about-meta { flex-direction: column; gap: var(--sp-3); }
 }
 
-@media (max-width: 480px) {
-  .header-inner {
-    gap: var(--sp-3);
-  }
-
-  .nav {
-    gap: var(--sp-3);
-  }
-
-  .nav a {
-    font-size: var(--fs-xs);
-  }
-
-  .code-box {
-    align-items: stretch;
-  }
-
-  .code-box code {
-    width: 100%;
-    text-align: center;
-  }
-
-  .code-box .btn {
-    width: 100%;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   17. Motion Preference
-   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   18. Print
-   -------------------------------------------------------------------------- */
-@media print {
-  .site-header,
-  .hero-actions,
-  .btn,
-  .site-footer {
-    display: none;
-  }
-
-  body {
-    background: #fff;
-    color: #000;
-  }
-
-  a {
-    text-decoration: underline;
-  }
-
-  .section {
-    page-break-inside: avoid;
-  }
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
