@@ -1,0 +1,39 @@
+{
+  "site": {
+    "name": "晦冥 虚",
+    "handle": "Yttrium_Mint",
+    "title": "晦冥 虚 / Yttrium_Mint",
+    "description": "晦冥 虚 の自己紹介サイト。プロフィール、活動、リンクをまとめています。",
+    "url": "https://example.com/",
+    "ogImage": "https://example.com/assets/ogp.png"
+  },
+  "profile": {
+    "name": "晦冥 虚 / Yttrium_Mint",
+    "handle": "Yttrium_Mint",
+    "tagline": "ゲームコミュニティを運営したり、Webを触ったりしています。",
+    "bio": [
+      "自称多次元宇宙の神(笑)の学生。",
+      "adhd、ASD持ち。",
+      "運営しているコミュニティや、公開しているサイトへの導線もここに置けます。"
+    ],
+    "meta": [
+      { "label": "Name", "value": "晦冥 虚 / Yttrium_Mint" },
+      { "label": "Activity", "value": "ゲームコミュニティ運営 / Web" },
+      { "label": "Contact", "value": "gmail", "href": "mailto:konitaza222p5@gmail.com" }
+    ],
+    "interests": ["Minecraft", "ゲーム", "Web", "創作"]
+  },
+  "works": [
+    {
+      "title": "Hepatizon Survival",
+      "description": "再始動した Minecraft Realms コミュニティ。",
+      "tag": "Minecraft",
+      "href": "./hepatizon-survival/index.html"
+    }
+  ],
+  "links": [
+    { "label": "Discord", "href": "https://discord.gg/2gWPdrqAn4" },
+    { "label": "X (Twitter)", "href": "https://x.com/nextzzz2w22" },
+    { "label": "GitHub", "href": "https://github.com/konita2222" }
+  ]
+}
