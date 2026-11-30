@@ -99,6 +99,46 @@
     );
   }
 
+  function renderNews(items) {
+    const list = document.querySelector("[data-news]");
+    const status = document.querySelector("[data-news-status]");
+    if (!list || !Array.isArray(items)) {
+      throw new Error("news.json はニュース項目の配列である必要があります");
+    }
+
+    if (items.length === 0) {
+      status.textContent = "現在お知らせはありません。";
+      return;
+    }
+
+    list.replaceChildren(
+      ...items.map((item) => {
+        const title = item.href
+          ? el("a", { href: item.href, text: item.title })
+          : document.createTextNode(item.title);
+        return el("li", { class: "news-item" }, [
+          el("time", { class: "news-date", datetime: item.date, text: item.date }),
+          el("h3", { class: "news-title" }, [title]),
+          el("p", { class: "news-content", text: item.content }),
+        ]);
+      })
+    );
+    status.textContent = "";
+  }
+
+  async function loadNews() {
+    if (!document.querySelector("[data-news]")) return;
+    const status = document.querySelector("[data-news-status]");
+    try {
+      const res = await fetch("./news.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      renderNews(await res.json());
+    } catch (err) {
+      status.textContent = "ニュースを読み込めませんでした。";
+      console.error("news.json の読み込みに失敗しました:", err);
+    }
+  }
+
   function renderSite(site) {
     setText("[data-site-name]", site.name);
     if (site.title) document.title = site.title;
@@ -125,6 +165,7 @@
   async function init() {
     setupYear();
     setupCopy();
+    loadNews();
 
     try {
       const res = await fetch(jsonPath, { cache: "no-cache" });
