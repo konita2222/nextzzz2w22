@@ -344,6 +344,28 @@ section:nth-of-type(4) { animation-delay: 0.4s; }
 }
 .btn-discord:hover { background: var(--discord-hover); color: #fff; }
 
+.btn-survival {
+  background: linear-gradient(180deg, #70c84b 0%, #3c9b32 100%);
+  border: 2px solid #a2e66f;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #236126, 0 7px 14px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 0 rgba(26, 73, 28, 0.7);
+}
+.btn-survival:hover {
+  background: linear-gradient(180deg, #83dc59 0%, #4caf3b 100%);
+  border-color: #c1f28b;
+  box-shadow: 0 4px 0 #236126, 0 7px 18px rgba(74, 175, 62, 0.35);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.btn-survival:active {
+  box-shadow: 0 1px 0 #236126;
+  transform: translateY(3px);
+}
+
 .btn-sm { padding: 6px 16px; font-size: var(--fs-xs); }
 .btn-lg { padding: 16px 36px; font-size: var(--fs-base); }
 
